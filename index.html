@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shopping & Vente – Mandrosoa Ivato</title>
+
+<!-- Favicon optimisé 64x64 -->
+<link rel="icon" type="image/png" href="https://scontent-jnb2-1.xx.fbcdn.net/v/t39.30808-1/464373599_931768895642295_1561326848620293180_n.jpg?stp=dst-png_s64x64&_nc_cat=108&ccb=1-7&_nc_sid=2d3e12&_nc_eui2=AeH2_qtzI1lSkchNOl55a6g3nsMvpx29zJmewy-nHb3MmQFdAE_V45dTQ-sBhaXPBeYop6YCSrJZdJvHynxQmo2C&_nc_ohc=713RAsL5XRsQ7kNvwECFVMK&_nc_oc=Adk_lJJZ3yY4TI3xwO9L-stdIOPDNy5Js4N8R7c9cK7f9kro6-W3mb7csYdmJLzPKjO9IIV14otc5DXSl1zgp73v&_nc_zt=24&_nc_ht=scontent-jnb2-1.xx&_nc_gid=M3knx7owfl9UDpEkRPMC6A&oh=00_AfnV6yqpvG71MkNz6Purv0QLIj8Jp1W8yebXVGhpXNAEbg&oe=694FE4C2">
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #0a1a2a;
+    color: white;
+    line-height: 1.7;
+}
+
+/* IMAGE DE COUVERTURE */
+.hero {
+    position: relative;
+    height: 60vh;
+    background-image: url('https://scontent-jnb2-1.xx.fbcdn.net/v/t39.30808-6/483670495_1032667398885777_6757833813739414640_n.jpg?_nc_cat=108&ccb=1-7&_nc_sid=cc71e4&_nc_eui2=AeHvKd1cXMMhnNfi5ybTe9t0bIfVcl0vWWRsh9VyXS9ZZIKvQ5SAZ9O8XvXY0c8XOMMj1PVOxKobLCoXXP5PQoDZ&_nc_ohc=lWx7yQYehDgQ7kNvwGde-3g&_nc_oc=AdnKohwgMOe9Ag_Buj1Dg6DprGVV5euZwdYjll1-36kFzc0LQhrlpBIgF3i7hbwUSP7CaEQFkinKqFhD9EeCLbSo&_nc_zt=23&_nc_ht=scontent-jnb2-1.xx&_nc_gid=M3knx7owfl9UDpEkRPMC6A&oh=00_Afl3-O7EoCCF2gymBKSTIHeeIy6Mgzt0aviKH7bWQDVV3w&oe=694FFF43');
+    background-size: cover;
+    background-position: center;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 50%;
+    background: linear-gradient(to bottom, rgba(10,26,42,0) 0%, #0a1a2a 100%);
+}
+
+.content {
+    padding: 30px;
+    max-width: 900px;
+    margin: auto;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 28px;
+}
+
+.contact {
+    margin-top: 40px;
+    padding: 20px;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 10px;
+    background: rgba(255,255,255,0.05);
+}
+
+/* SECTION PRODUITS */
+.products {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    align-items: stretch;
+}
+
+.product-card {
+    background: rgba(255,255,255,0.05);
+    border-radius: 12px;
+    padding: 15px;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.1);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.product-card:active {
+    transform: scale(0.97);
+    box-shadow: 0 0 20px rgba(255,255,255,0.2);
+}
+
+.product-card img {
+    width: 100%;
+    border-radius: 10px;
+    object-fit: cover;
+    height: 250px;
+    cursor: pointer;
+}
+
+.product-card h3 {
+    margin-top: 15px;
+    font-size: 18px;
+}
+
+.whatsapp-btn {
+    margin-top: 10px;
+    background-color: #25D366;
+    color: white;
+    padding: 10px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    display: inline-block;
+    transition: background 0.2s ease;
+}
+
+.whatsapp-btn:hover {
+    background-color: #1ebe57;
+}
+
+@media (max-width: 600px) {
+    .hero { height: 40vh; }
+    .product-card img { height: 200px; }
+    h1 { font-size: 24px; }
+    .whatsapp-btn { padding: 8px; font-size: 14px; }
+}
+
+/* LIGHTBOX */
+#lightbox {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.8);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    cursor: pointer;
+    transition: opacity 0.3s ease;
+}
+
+#lightbox img {
+    max-width: 90%;
+    max-height: 90%;
+    border-radius: 10px;
+}
+</style>
+</head>
+<body>
+
+<div class="hero"></div>
+
+<div class="content">
+    <h1>Informations importantes pour les clients 🛍️</h1>
+    <p>👉🏽 Tous les articles sont importés d'Allemagne 🇩🇪.<br>✅ 💯 % authentiques.</p>
+    <p>📌 Les articles disponibles pour une expédition immédiate peuvent être retournés au transporteur s'ils ne vous plaisent pas ou ne vous vont pas. Des frais de livraison s'appliquent.</p>
+    <p>📌 Les articles en « commande spéciale » nécessitent un acompte et ne peuvent être retournés, sauf en cas d'erreur de notre part.</p>
+    <p>🛵 Frais de livraison : dans la ville, à partir de <b>5 000 Ar</b>. Le prix augmente avec la distance.</p>
+    <p><b>Vérifiez soigneusement l'article avant de le remettre au chauffeur</b>, il ne pourra plus être retourné.</p>
+
+    <h2>📍 Retrait à Mandrosoa Ivato</h2>
+    <ul>
+        <li>📎 Appelez à l'avance le point de retrait et indiquez qui viendra récupérer l'article et lequel.</li>
+        <li>📎 Si vous envoyez quelqu'un d'autre, cette personne doit donner votre nom tel qu’il apparaît sur Facebook.</li>
+        <li>👉🏽 « ... viendra retirer l'article » (votre nom sur Facebook).</li>
+        <li>📎 Vérifiez bien l’article avant de partir : aucun retour n’est possible après !</li>
+    </ul>
+
+    <p>💸 Pour les paiements via Telma et Orange, incluez les frais de retrait.</p>
+    <p>❤️‍🔥 Merci à tous nos clients ! ❤️‍🔥</p>
+
+    <div class="contact">
+        <h2>📞 Contact</h2>
+        <p><b>Lieu :</b> Mandrosoa Ivato, Madagascar<br>
+        <b>Téléphone :</b> 038 63 681 01<br>
+        <b>Email :</b> minonjatovonofyhary@gmail.com</p>
+    </div>
+</div>
+
+<div class="products">
+    <h2 style="text-align:center; margin-bottom: 30px;">🛒 Nos Produits</h2>
+    <div class="products-grid">
+
+        <!-- Produit 1 -->
+        <div class="product-card">
+            <img src="https://scontent-jnb2-1.xx.fbcdn.net/v/t39.30808-6/590088732_1239547788197736_3625281724203816431_n.jpg?stp=dst-jpg_p180x540_tt6&_nc_cat=110&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeEUBNrRl-HHK29K4Jh4PYrMr67vyhyak56vru_KHJqTnmHIPrm__hs_UhxCRSOgX5Jfc2jd62kz99wYfllpNwMk&_nc_ohc=Wgsb6Qixji0Q7kNvwGTZon5&_nc_oc=Adkn2qyiGvWhdTiatQSQmSsFux36UCHtE0Q0bI7L0eiwlTzkSGUNQnd9YN6HdjEpgB8baRtv6wBtsCtK9Q3s2qYr&_nc_zt=23&_nc_ht=scontent-jnb2-1.xx&_nc_gid=tlJn6nxNbBMvmzRo2JrOpA&oh=00_AfkHr5L6NgtWIt9FoW5DPJD_UudVKe0G7L5bsDX9ZrTZSA&oe=694FDAF0" alt="Air Jordan 1 Mid Junior">
+            <h3>Air Jordan 1 Mid Junior</h3>
+            <a class="whatsapp-btn" href="https://wa.me/261386368101?text=Bonjour,%20je%20veux%20commander%20l'Air%20Jordan%201%20Mid%20Junior" target="_blank">Commander sur WhatsApp</a>
+        </div>
+
+        <!-- Produit 2 -->
+        <div class="product-card">
+            <img src="https://scontent-jnb2-1.xx.fbcdn.net/v/t39.30808-6/589946030_1239550154864166_4815877805645918921_n.jpg?stp=dst-jpg_p552x414_tt6&_nc_cat=110&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeEAKhDDvDhzwhh7sRCL3c8H9MZbHPB0F_b0xlsc8HQX9pOULQ0bJRlOQib3OmUnRDA6aSW92r6XwTG3zDv5hke5&_nc_ohc=UNucWm8OZfkQ7kNvwEo5pnm&_nc_oc=AdnzEQSj5ksqyi6mGkqLNZ5nedcQu6GP20YGVa1wu3y3zDt0VfWi98L9myE8VMDSrhSXSHlcQcv-ZhPzkpNXVgjN&_nc_zt=23&_nc_ht=scontent-jnb2-1.xx&_nc_gid=Q-OPkuF-1_4GGo0JjtVURg&oh=00_AflVw2Q1bm0q4Yn5xu2srf3MMvcO6nSR1pnRGTpcoZWliQ&oe=694FE7BD" alt="Article Mode Junior">
+            <h3>Article Mode – Junior</h3>
+            <a class="whatsapp-btn" href="https://wa.me/261386368101?text=Bonjour,%20je%20veux%20commander%20l'Article%20Mode%20Junior" target="_blank">Commander sur WhatsApp</a>
+        </div>
+
+        <!-- Produit 3 -->
+        <div class="product-card">
+            <img src="https://scontent-jnb2-1.xx.fbcdn.net/v/t39.30808-6/528624649_122106724538961490_8085305111160729274_n.jpg?stp=dst-jpg_p526x296_tt6&_nc_cat=103&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeHS20RRD5wv5BAidTgdyJp2hp59hgYZWHOGnn2GBhlYcxzUg1KKAh7K2Y75JzGbHA7m9aHJCNoS-sRdueK8IBxQ&_nc_ohc=fboVdWW9H5AQ7kNvwEa6-UY&_nc_oc=AdlhQAN3j6atY5kuL-wbIGF2CAP_VxBmn4NQI6AvNvbCP-C3baY2Ux7FW__BLNl02ckO5VNDnx6oL7e4CTrSu8wl&_nc_zt=23&_nc_ht=scontent-jnb2-1.xx&_nc_gid=tlJn6nxNbBMvmzRo2JrOpA&oh=00_AfmohhYWGW0jUa_ZKcxqcLgfArwbSUFopSA22yzOre9XUA&oe=694FE714" alt="Tonique hydratant">
+            <h3>Tonique hydratant</h3>
+            <a class="whatsapp-btn" href="https://wa.me/261386368101?text=Bonjour,%20je%20veux%20commander%20le%20Tonique%20Hydratant" target="_blank">Commander sur WhatsApp</a>
+        </div>
+
+        <!-- Produit 4 -->
+        <div class="product-card">
+            <img src="https://scontent-jnb2-1.xx.fbcdn.net/v/t39.30808-6/561811619_122124995276961490_5067870003666732732_n.jpg?stp=cp6_dst-jpg_s590x590_tt6&_nc_cat=103&ccb=1-7&_nc_sid=f727a1&_nc_eui2=AeHEIVURiaGBJHPnkjDb5fRhMSN2wVrNFyExI3bBWs0XIYKRvLc2AoFNVqH3-Pb7uoHmsrcyae-dH0ApIVlIYVcn&_nc_ohc=PnKkU2DNfKoQ7kNvwGYu-ov&_nc_oc=AdnRpK-ks9rdfPFGVK-AhjR_vp9u6xS9GS_q0Fd_hISX35WYIL-G4drNDfMROBwC9ksC9pYm4XIc8QAmsNAW4-f-&_nc_zt=23&_nc_ht=scontent-jnb2-1.xx&_nc_gid=Q-OPkuF-1_4GGo0JjtVURg&oh=00_Afk8ya88Oum8WNdH-3FC8GUzq4ITFwxOHc-tVqXswmvWnw&oe=694FDE7A" alt="Garnier">
+            <h3>Garnier</h3>
+            <a class="whatsapp-btn" href="https://wa.me/261386368101?text=Bonjour,%20je%20veux%20commander%20Garnier" target="_blank">Commander sur WhatsApp</a>
+        </div>
+
+        <!-- Produit 5 -->
+        <div class="product-card">
+            <img src="https://scontent-jnb2-1.xx.fbcdn.net/v/t39.30808-6/560513329_122124992672961490_7229066626672762036_n.jpg?stp=cp6_dst-jpg_s590x590_tt6&_nc_cat=100&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeHVC-xbFgjEJBgcTMT1vIFG3vp54aF8Nene-nnhoXw16frquQnf3IXVS1zcLS4vITQAR7e-5Fe_kFDBu6DsTTmb&_nc_ohc=MgVP3_pO5O4Q7kNvwE7RP66&_nc_oc=AdlEHBalIL7k-P4dq9ZtB5oFQjj08fhSsRPsIoZe9IAN3M3vOrwH4QOi-4VKBGTiIw05sMDAXOQPUnBNsinTEpVS&_nc_zt=23&_nc_ht=scontent-jnb2-1.xx&_nc_gid=WRwoaBbPVvaMRqo_b2Nemw&oh=00_Afkw3qJEELvw46i68aqRvUvdZz9kJZhRfhsrtHhPv-3AFg&oe=695008DA" alt="Isana">
+            <h3>Isana</h3>
+            <a class="whatsapp-btn" href="https://wa.me/261386368101?text=Bonjour,%20je%20veux%20commander%20Isana" target="_blank">Commander sur WhatsApp</a>
+        </div>
+
+        <!-- Produit 6 -->
+        <div class="product-card">
+            <img src="https://scontent-jnb2-1.xx.fbcdn.net/v/t39.30808-6/561383489_122124992714961490_3759321321557160559_n.jpg?stp=cp6_dst-jpg_s590x590_tt6&_nc_cat=106&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeFeF1IHSVOIkW9JwdEBOawhchyf3Ja6yd1yHJ_clrrJ3cW3nC60DJ8umIKR-3zwo6ALOtfRm2h21PC2diyQEgjh&_nc_ohc=bVB1whimjrYQ7kNvwER1ZxJ&_nc_oc=AdlfvVYxN96F4lHpaEO1HuBrqioeeKXDL_eyfKd9QSxEiPQvutTlOpzJHwmdwWdsYnp9ONT1BXY391j5whyJZ_Jl&_nc_zt=23&_nc_ht=scontent-jnb2-1.xx&_nc_gid=WRwoaBbPVvaMRqo_b2Nemw&oh=00_AfkC64dH4zqe9Xzw1TMa7T5Y81lssncgvbcg4MsnLSOPwg&oe=694FDA16" alt="Iasana">
+            <h3>Iasana</h3>
+            <a class="whatsapp-btn" href="https://wa.me/261386368101?text=Bonjour,%20je%20veux%20commander%20Iasana" target="_blank">Commander sur WhatsApp</a>
+        </div>
+
+    </div>
+</div>
+
+<!-- LIGHTBOX -->
+<div id="lightbox">
+    <img id="lightbox-img" src="">
+</div>
+
+<script>
+// LIGHTBOX
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightbox-img');
+document.querySelectorAll('.product-card img').forEach(img => {
+    img.addEventListener('click', () => {
+        lightbox.style.display = 'flex';
+        lightboxImg.src = img.src;
+    });
+});
+lightbox.addEventListener('click', () => {
+    lightbox.style.display = 'none';
+});
+</script>
+
+</body>
+</html>
